@@ -1,7 +1,12 @@
 package com.backup;
 
 import com.mojang.serialization.Codec;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
+import org.jspecify.annotations.NonNull;
 
 public enum CompressionType implements StringRepresentable {
     NONE(false),
@@ -21,11 +26,14 @@ public enum CompressionType implements StringRepresentable {
     }
 
     @Override
-    public String getSerializedName() {
+    public @NonNull String getSerializedName() {
         return this.toString();
     }
 
-    public static final Codec<CompressionType> CODEC = StringRepresentable.fromEnum(CompressionType::values);
+    public static final EnumCodec<CompressionType> CODEC = StringRepresentable.fromEnum(CompressionType::values);
+
+    public static final StreamCodec<ByteBuf, CompressionType> PacketCodec = ByteBufCodecs.enumCodec(CompressionType.class,CompressionType::ordinal, ByIdMap.OutOfBoundsStrategy.CLAMP);
+
 
     public static CompressionType of(String type){
         for(CompressionType value : values()){

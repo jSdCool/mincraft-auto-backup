@@ -9,6 +9,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Holder;
@@ -30,7 +31,6 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import static net.minecraft.commands.Commands.LEVEL_ADMINS;
 import static net.minecraft.commands.Commands.literal;
 
 import java.io.File;
@@ -99,7 +99,7 @@ public class Main implements ModInitializer, ServerTickEvents.EndTick {
 
         //noinspection CodeBlock2Expr
         CommandRegistrationCallback.EVENT.register((dispatcher, commandRegistryAccess, registrationEnvironment) -> {
-                dispatcher.register(literal("backup").requires(Commands.hasPermission(LEVEL_ADMINS)).executes(context -> {
+                dispatcher.register(literal("backup").requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS)).executes(context -> {
             backup("manual",config.getCompressionType(),config.getFlush());
             return 1;
         })
